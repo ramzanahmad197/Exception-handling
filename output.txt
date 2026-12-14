@@ -1,0 +1,104 @@
+
+============================================================
+PART 1: 01_error_types.py
+============================================================
+
+1) SYNTAX ERROR
+----------------------------------------
+Code  : print('Hello'
+Error : SyntaxError - '(' was never closed
+
+2) LOGIC ERROR
+----------------------------------------
+Marks           : [80, 90, 70]
+Wrong average   : 120.0
+Correct average : 80.0
+
+3) RUNTIME ERROR (EXCEPTION)
+----------------------------------------
+Exception type    : ZeroDivisionError
+Exception message : division by zero
+The exception was handled, so the program continues.
+
+============================================================
+PART 2: 02_try_except.py
+============================================================
+
+Test 1: divide(10, 2)
+  No error occurred.
+  Finally block executed.
+  Result: 5.0
+
+Test 2: divide(10, 0)
+  Error: division by zero is not allowed.
+  Finally block executed.
+  Result: None
+
+Test 3: divide(10, 'abc')
+  Error: only numbers can be divided.
+  Finally block executed.
+  Result: None
+
+Handling multiple exceptions in one except block
+----------------------------------------
+  '25' converted to integer: 25
+  'abc' is invalid. Error: invalid literal for int() with base 10: 'abc'
+  '' is invalid. Error: invalid literal for int() with base 10: ''
+
+Asking again until the input is valid
+----------------------------------------
+  Invalid input 'abc': invalid literal for int() with base 10: 'abc'. Try again.
+  Invalid input '-5': age cannot be negative. Try again.
+  Age accepted: 21
+
+============================================================
+PART 3: 03_common_exceptions.py
+============================================================
+
+Common exceptions
+------------------------------------------------------------
+ZeroDivisionError    -> ZeroDivisionError: division by zero
+ValueError           -> ValueError: invalid literal for int() with base 10: 'hello'
+TypeError            -> TypeError: can only concatenate str (not "int") to str
+IndexError           -> IndexError: list index out of range
+KeyError             -> KeyError: 'roll_no'
+FileNotFoundError    -> FileNotFoundError: [Errno 2] No such file or directory: 'missing_file.txt'
+NameError            -> NameError: name 'undefined_variable' is not defined
+AttributeError       -> AttributeError: 'int' object has no attribute 'append'
+ModuleNotFoundError  -> ModuleNotFoundError: No module named 'no_such_module'
+
+Exception hierarchy (parent class of each exception)
+------------------------------------------------------------
+ZeroDivisionError -> ArithmeticError
+FileNotFoundError -> OSError
+KeyError          -> LookupError
+ValueError        -> Exception
+
+File handling with try, except and finally
+------------------------------------------------------------
+File content: Exception handling assignment
+Temporary file deleted.
+
+============================================================
+PART 4: 04_overflow_underflow.py
+============================================================
+
+OVERFLOW
+--------------------------------------------------
+math.exp(1000)  -> OverflowError: math range error
+2.0 ** 10000    -> OverflowError: (34, 'Numerical result out of range')
+1e308 * 10      -> inf
+2 ** 200        -> 1606938044258990275541962092341162602522202993782792835301376
+safe_power(10.0, 400) -> inf
+
+UNDERFLOW
+--------------------------------------------------
+1e-320 * 1e-10  -> 0.0
+math.exp(-1000) -> 0.0
+Decimal 1E-9 * 1E-9 -> decimal.Underflow raised
+Decimal 1E8 * 1E8   -> decimal.Overflow raised
+
+Limits of float in Python
+--------------------------------------------------
+Largest float  : 1.7976931348623157e+308
+Smallest float : 2.2250738585072014e-308
